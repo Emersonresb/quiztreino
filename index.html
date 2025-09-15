@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quiz – Descubra seu Plano Fitness</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card" role="region" aria-labelledby="title">
+      <header>
+        <h1 id="title">Quiz – Descubra o Melhor Plano para Você</h1>
+        <p class="sub">Responda 5 perguntas rápidas. No final, seu diagnóstico será enviado para o WhatsApp do Emerson.</p>
+      </header>
+
+      <div class="progress-wrap" aria-hidden="true">
+        <div class="progress" aria-label="Progresso">
+          <div class="bar" id="bar"></div>
+        </div>
+      </div>
+
+      <form id="quiz" novalidate>
+        <!-- Primeria pergunta --> 
+        <div class="q" data-q="1">
+          <h3>1) Qual é o seu objetivo principal?</h3>
+          <div class="options" role="group" aria-label="Objetivo">
+            <label class="opt"><input type="radio" name="objetivo" value="cutting" required /> <span>🔥 Queimar gordura e definir</span></label>
+            <label class="opt"><input type="radio" name="objetivo" value="massa" /> <span>💪 Ganhar massa muscular</span></label>
+            <label class="opt"><input type="radio" name="objetivo" value="manter" /> <span>⚖️ Manter o peso e ter mais disposição</span></label>
+          </div>
+        </div>
+
+        <!-- Segunda pergunta -->
+        <div class="q hidden" data-q="2">
+          <h3>2) Quantos dias por semana você consegue treinar?</h3>
+          <div class="options" role="group" aria-label="Frequência semanal">
+            <label class="opt"><input type="radio" name="dias" value="2-3" required /> <span>🗓️ 2–3 dias</span></label>
+            <label class="opt"><input type="radio" name="dias" value="4-5" /> <span>🗓️ 4–5 dias</span></label>
+            <label class="opt"><input type="radio" name="dias" value="6-7" /> <span>🗓️ 6–7 dias</span></label>
+          </div>
+        </div>
+
+        <!-- Terceira pergunta -->
+        <div class="q hidden" data-q="3">
+          <h3>3) Como está sua alimentação hoje?</h3>
+          <div class="options" role="group" aria-label="Alimentação atual">
+            <label class="opt"><input type="radio" name="alimentacao" value="ruim" required /> <span>🍔 Como muita besteira, preciso melhorar</span></label>
+            <label class="opt"><input type="radio" name="alimentacao" value="mediana" /> <span>🍛 Como bem às vezes, mas sem disciplina</span></label>
+            <label class="opt"><input type="radio" name="alimentacao" value="boa" /> <span>🥗 Já me alimento relativamente bem</span></label>
+          </div>
+        </div>
+
+        <!-- Quarta pergunta -->
+        <div class="q hidden" data-q="4">
+          <h3>4) Qual é o seu nível de treino?</h3>
+          <div class="options" role="group" aria-label="Nível de treino">
+            <label class="opt"><input type="radio" name="nivel" value="iniciante" required /> <span>🆕 Iniciante (começando ou voltando agora)</span></label>
+            <label class="opt"><input type="radio" name="nivel" value="intermediario" /> <span>⚡ Intermediário (alguns meses de treino)</span></label>
+            <label class="opt"><input type="radio" name="nivel" value="avancado" /> <span>🦾 Avançado (1+ ano com constância)</span></label>
+          </div>
+        </div>
+
+        <!-- Quinta pergunta -->
+        <div class="q hidden" data-q="5">
+          <h3>5) Você já tentou seguir algum plano antes?</h3>
+          <div class="options" role="group" aria-label="Histórico">
+            <label class="opt"><input type="radio" name="historico" value="nao-mantive" required /> <span>✅ Sim, mas não consegui manter</span></label>
+            <label class="opt"><input type="radio" name="historico" value="nunca" /> <span>🚫 Nunca tentei</span></label>
+            <label class="opt"><input type="radio" name="historico" value="tive-resultado" /> <span>💯 Sim, tive resultados e quero melhorar</span></label>
+          </div>
+        </div>
+
+        <div class="row">
+          <button type="button" id="prev" class="secondary" disabled>Voltar</button>
+          <button type="button" id="next">Próximo</button>
+          <button type="submit" id="finish" class="hidden">Enviar no WhatsApp</button>
+        </div>
+        <div id="valerr" class="err" role="alert" aria-live="polite"></div>
+      </form>
+
+      <section id="fallback" class="result hidden" aria-live="polite">
+        <p>Se o WhatsApp não abrir automaticamente, <a id="wa-link" href="#" target="_blank" rel="noopener">clique aqui para enviar a mensagem</a>.</p>
+      </section>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
